@@ -2,7 +2,7 @@
 
 `type: resource.reference` · non-normative; `docs/follow-research-contract.md` and `skills/write-conjecture.md` govern on any conflict.
 
-popper generates every diff with [tulip](https://github.com/wetware-hq/tulip/tree/a2b956086f97d547f267efa47f3efabbd48995d6)'s writing engine. Each tulip skill is a metaheuristic: a fixed rule that turns a pick at a hinge into text, and never chooses. This file indexes them by **generality**, meaning how much of the search space a single hinge can reach, so a Steward can see what each procedure can and cannot propose.
+popper generates every diff with [tulip](https://github.com/wetwareorg/tulip/tree/a2b956086f97d547f267efa47f3efabbd48995d6)'s writing engine. Each tulip skill is a metaheuristic: a fixed rule that turns a pick at a hinge into text, and never chooses. This file indexes them by **generality**, meaning how much of the search space a single hinge can reach, so a Steward can see what each procedure can and cannot propose.
 
 ## Specification
 
@@ -57,11 +57,11 @@ How the ranks contain one another:
 
 | Pin | Supports |
 |---|---|
-| [tulip contract at `a2b9560`](https://github.com/wetware-hq/tulip/blob/a2b956086f97d547f267efa47f3efabbd48995d6/docs/follow-agent-contract.md) | Reader, Engine, hinge, key, choice bits, clinamen |
-| [tulip `substitute-lexeme`](https://github.com/wetware-hq/tulip/blob/a2b956086f97d547f267efa47f3efabbd48995d6/skills/substitute-lexeme.md) | S+n |
-| [tulip `combine-lines`](https://github.com/wetware-hq/tulip/blob/a2b956086f97d547f267efa47f3efabbd48995d6/skills/combine-lines.md) | line matrix |
-| [tulip `traverse-tale`](https://github.com/wetware-hq/tulip/blob/a2b956086f97d547f267efa47f3efabbd48995d6/skills/traverse-tale.md) | branching tale |
-| [tulip `fly-autopilot`](https://github.com/wetware-hq/tulip/blob/a2b956086f97d547f267efa47f3efabbd48995d6/systems/fly-autopilot.md) | Type I reflex, not used |
+| [tulip contract at `a2b9560`](https://github.com/wetwareorg/tulip/blob/a2b956086f97d547f267efa47f3efabbd48995d6/docs/follow-agent-contract.md) | Reader, Engine, hinge, key, choice bits, clinamen |
+| [tulip `substitute-lexeme`](https://github.com/wetwareorg/tulip/blob/a2b956086f97d547f267efa47f3efabbd48995d6/skills/substitute-lexeme.md) | S+n |
+| [tulip `combine-lines`](https://github.com/wetwareorg/tulip/blob/a2b956086f97d547f267efa47f3efabbd48995d6/skills/combine-lines.md) | line matrix |
+| [tulip `traverse-tale`](https://github.com/wetwareorg/tulip/blob/a2b956086f97d547f267efa47f3efabbd48995d6/skills/traverse-tale.md) | branching tale |
+| [tulip `fly-autopilot`](https://github.com/wetwareorg/tulip/blob/a2b956086f97d547f267efa47f3efabbd48995d6/systems/fly-autopilot.md) | Type I reflex, not used |
 | [Metaheuristic](https://en.wikipedia.org/wiki/Metaheuristic) | local search, recombination, tree search |
 
 ## Falsification

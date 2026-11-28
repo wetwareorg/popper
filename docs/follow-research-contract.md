@@ -246,7 +246,7 @@ The Recorder writes to the Steward. A note is second person, present tense, at m
 | Pin | Supports |
 |---|---|
 | [autoresearch `228791f`](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117) | the testbed, the loop being forked (`docs/pin-sources.md`) |
-| [tulip `a2b9560`](https://github.com/wetware-hq/tulip/tree/a2b956086f97d547f267efa47f3efabbd48995d6) | the writing engine: Reader and Engine, hinge, key, bits of choice, S+n, line matrix, branching tale |
+| [tulip `a2b9560`](https://github.com/wetwareorg/tulip/tree/a2b956086f97d547f267efa47f3efabbd48995d6) | the writing engine: Reader and Engine, hinge, key, bits of choice, S+n, line matrix, branching tale |
 | [Variety (Ashby)](https://en.wikipedia.org/wiki/Variety_(cybernetics)) | a night's diffs are bounded by its choices plus the rule |
 | [Popper, *The Logic of Scientific Discovery* (1959)](https://en.wikipedia.org/wiki/The_Logic_of_Scientific_Discovery) | falsifiability, demarcation, corroboration, no ad hoc rescue |
 | [Popper, *Conjectures and Refutations* (1963)](https://en.wikipedia.org/wiki/Conjectures_and_Refutations) | the loop's two halves |
