@@ -49,7 +49,7 @@ A swarm night creates no `popper/<tag>` ref, because git cannot hold both `poppe
 
 ## Changes to a lane
 
-A lane follows `systems/loop-research.md` and R1–R17 with three changes:
+A lane follows `systems/loop-research.md` and R1–R20 with three changes:
 
 1. **Lane charter.** Its charter is seq 1 of a fresh lane trace (`root_empty` as in `loop.root_empty`). It copies `delta_min` and the testbed from the swarm charter and cites the `assign` event's ledger root. `max_tested` is unbounded. The lane stops when the Planner ends the night.
 2. **Transferred rows.** The `combine-lines` rows may include a block taken from another lane's corroborated verdict. The lane trace records the ledger `transfer` seq and the origin's lane root. The Engine still writes the diff, and the Conjecturer still picks it from the hinge.

@@ -1,0 +1,44 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify ooc/popper.og SHA-256 checksum
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib
+          p = pathlib.Path("ooc/popper.og")
+          lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
+          rec = next(ln.strip().split("sha256:")[1] for ln in lines if ln.startswith("checksum:"))
+          got = hashlib.sha256("".join(ln for ln in lines if not ln.startswith("checksum:")).encode("utf-8")).hexdigest()
+          assert rec == got, f"ooc/popper.og checksum mismatch: {rec} != {got}"
+          print(f"ok ooc/popper.og: {got}")
+          PY
+      - name: Run embedded Node.js verification cells
+        run: |
+          for file in systems/loop-research.md systems/swarm-research.md skills/check-netlist.md; do
+            echo "=== $file ==="
+            awk '/^```js( |$)/{f=1;next}/^```/{f=0}f' "$file" > /tmp/cell.js
+            node /tmp/cell.js
+          done
+      - name: Install Lean 4 and verify skills/prove-rule.md cell
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          awk '/^```lean( |$)/{f=1;next}/^```/{f=0}f' skills/prove-rule.md > /tmp/Popper.lean
+          test -s /tmp/Popper.lean
+          ! grep -En '\b(sorry|admit|axiom|native_decide|implemented_by|extern)\b' /tmp/Popper.lean
+          lean /tmp/Popper.lean
