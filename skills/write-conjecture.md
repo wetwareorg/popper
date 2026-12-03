@@ -2,7 +2,7 @@
 
 `type: skill` · role: **Engine** · subordinate to `docs/follow-research-contract.md`.
 
-This skill uses [tulip](https://github.com/wetware-hq/tulip/tree/a2b956086f97d547f267efa47f3efabbd48995d6)'s writing engine to generate conjectures. In tulip, a Reader picks one option at a hinge, and a deterministic Engine writes the text from a pinned corpus. Here the Conjecturer takes the Reader's place, and the Engine writes the diff to `train.py`. Each diff is then fully explained by the Conjecturer's choice plus the Engine's rule. The Conjecturer still owns the claim and the prediction. The Engine owns every byte of the diff.
+This skill uses [tulip](https://github.com/wetwareorg/tulip/tree/a2b956086f97d547f267efa47f3efabbd48995d6)'s writing engine to generate conjectures. In tulip, a Reader picks one option at a hinge, and a deterministic Engine writes the text from a pinned corpus. Here the Conjecturer takes the Reader's place, and the Engine writes the diff to `train.py`. Each diff is then fully explained by the Conjecturer's choice plus the Engine's rule. The Conjecturer still owns the claim and the prediction. The Engine owns every byte of the diff.
 
 This file restates all the rules popper uses, so a reader does not need tulip to run or replay them. The tulip pin is cited only to show where they come from.
 

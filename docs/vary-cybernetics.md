@@ -56,7 +56,7 @@ flowchart LR
 
 ## Generative framework: tulip's writing engine
 
-The positive loop uses the writing engine of [tulip `a2b9560`](https://github.com/wetware-hq/tulip/tree/a2b956086f97d547f267efa47f3efabbd48995d6) (`skills/write-conjecture.md`). In tulip, a person picks and a deterministic Engine writes. popper keeps that split one level inside the theory world: the Conjecturer picks, and the Engine writes every diff.
+The positive loop uses the writing engine of [tulip `a2b9560`](https://github.com/wetwareorg/tulip/tree/a2b956086f97d547f267efa47f3efabbd48995d6) (`skills/write-conjecture.md`). In tulip, a person picks and a deterministic Engine writes. popper keeps that split one level inside the theory world: the Conjecturer picks, and the Engine writes every diff.
 
 | tulip | popper |
 |---|---|

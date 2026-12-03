@@ -15,7 +15,7 @@
     }
   },
   "framework": {
-    "repo": "wetware-hq/tulip",
+    "repo": "wetwareorg/tulip",
     "commit": "a2b956086f97d547f267efa47f3efabbd48995d6",
     "licence": "MIT",
     "role": "the writing engine that generates every diff; cited and pinned, not read at run time",
@@ -284,7 +284,7 @@
     }
   },
   "engine": {
-    "from": "wetware-hq/tulip@a2b956086f97d547f267efa47f3efabbd48995d6",
+    "from": "wetwareorg/tulip@a2b956086f97d547f267efa47f3efabbd48995d6",
     "skills": {
       "substitute-value": "tulip substitute-lexeme (S+n) over train.py hyperparameter values",
       "combine-lines": "tulip combine-lines (Queneau) over corroborated hyperparameter blocks",
