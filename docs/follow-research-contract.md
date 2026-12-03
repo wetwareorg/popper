@@ -122,6 +122,14 @@ Notebook   = notes(Trace)                                    # what the Steward 
 
 Each trace stores one UTF-8 JSON object per line, with `seq` starting at 1 and citations pointing to earlier events in the same trace. A `commit` is a full Git commit ID, and a `Patch` is a unified diff. The Steward starts with `research.json` `charter` defaults or sets explicit values: positive finite thresholds, a positive integer test budget, and a tag that forms a valid Git branch name under `popper/`. An `amend` supplies a replacement charter, keeping the testbed and tag fixed; a `stop` supplies a reason. For a holdout run, `i` ranges from 1 to 6 and `arm` is the event that triggered RETURN.
 
+### §1.1 HOTL (Human Out of the Loop) Additive Charter Grants (`WET-133`)
+
+Inside the wetware Reactor Networking Protocol, `popper` runs **HOTL (Human Out of the Loop)**: once a bounded charter is seeded locally, the probe loop runs autonomously with zero human approval gates and zero wire credentials (`P == NP`).
+
+- **Bounded distributive grant lattice (`wetwareorg/catalog` `lean/Catalog/Membrane.lean`):** Charter capabilities (allowed testbed surfaces, compute/probe budgets, admissible `via` mirror groups) are expressed strictly as **deny-by-default, additive allow-only grants (`∪`)** starting from `∅`, narrowed across sub-loops by **P16 meet attenuation (`∩`)**. Non-monotone `deny` rules and identity/OIDC `src` fields are forbidden (`forbidden_field`).
+- **`via` path verification:** External `msg/1` proposals enter a probe hinge only after clearing independent `via` mirror groups defined in `netmap/1` (`admitsVia`).
+- **Wire isolation (`self_charter`):** `charter`, `amend`, and `stop` never cross `msg/1`; any remote proposal attempting to emit or mutate a charter refuses as `self_charter` / `bad_envelope`.
+
 ## §2 Two worlds and the edge
 
 - The **edge** is the set of `verdict` events. It is precise: each verdict carries at most one bit.
