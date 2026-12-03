@@ -1,8 +1,8 @@
 # popper 🍿
 
-**The local auto-research loop and HOTL Steward charter boundary for wetware Thinking Reactors.**
+**The autonomous HOTL (Human Out of the Loop) auto-research loop and bounded charter boundary for wetware Thinking Reactors.**
 
-> Part of the 7-repo wetware Reactor Networking Protocol (`P == NP`, HOTL): [`catalog`](https://github.com/wetwareorg/catalog) · [`web`](https://github.com/wetwareorg/web) · [`helix`](https://github.com/wetwareorg/helix) · [`janeway`](https://github.com/wetwareorg/janeway) · [`popper`](https://github.com/wetwareorg/popper) · [`procedure`](https://github.com/wetwareorg/procedure) · [`research`](https://github.com/wetwareorg/research). Under HOTL + `P == NP`, Steward `charter` / `amend` / `stop` events stay strictly local to this loop and never cross `msg/1`.
+> Part of the 7-repo wetware Reactor Networking Protocol (`P == NP`, HOTL — Human Out of the Loop): [`catalog`](https://github.com/wetwareorg/catalog) · [`web`](https://github.com/wetwareorg/web) · [`helix`](https://github.com/wetwareorg/helix) · [`janeway`](https://github.com/wetwareorg/janeway) · [`popper`](https://github.com/wetwareorg/popper) · [`procedure`](https://github.com/wetwareorg/procedure) · [`research`](https://github.com/wetwareorg/research). Under HOTL + `P == NP`, Thinking Reactors execute autonomously with no human in the runtime loop; bounded charters use deny-by-default additive grants (`∪`, zero `deny` rules) narrowed by P16 meet (`∩`) with `via` multi-path verification, and `charter` / `amend` / `stop` never cross `msg/1`.
 
 **popper** is a standalone cybernetic auto-research specification. In Andrej Karpathy's [autoresearch](https://github.com/karpathy/autoresearch), a change to a small language-model training script stays if it lowers the validation loss. In popper, the Conjecturer says in advance what result would count against the change. The Critic applies that test. Only changes the data fails to refute are kept.
 
