@@ -124,11 +124,11 @@ Each trace stores one UTF-8 JSON object per line, with `seq` starting at 1 and c
 
 ### §1.1 HOTL (Human Out of the Loop) Additive Charter Grants (`WET-133`)
 
-Inside the wetware Reactor Networking Protocol, `popper` runs **HOTL (Human Out of the Loop)**: once a bounded charter is seeded locally, the probe loop runs autonomously with zero human approval gates and zero wire credentials (`P == NP`).
+Inside the wetware Reactor Networking Protocol, `popper` runs **HOTL (Human Out of the Loop)**: the local Steward boundary (`world: "human"`) seeds the initial charter or issues an emergency `stop` strictly out-of-band; once seeded locally, the probe loop executes autonomously with zero human approval gates and zero wire credentials (`P == NP`).
 
 - **Bounded distributive grant lattice (`wetwareorg/catalog` `lean/Catalog/Membrane.lean`):** Charter capabilities (allowed testbed surfaces, compute/probe budgets, admissible `via` mirror groups) are expressed strictly as **deny-by-default, additive allow-only grants (`∪`)** starting from `∅`, narrowed across sub-loops by **P16 meet attenuation (`∩`)**. Non-monotone `deny` rules and identity/OIDC `src` fields are forbidden (`forbidden_field`).
-- **`via` path verification:** External `msg/1` proposals enter a probe hinge only after clearing independent `via` mirror groups defined in `netmap/1` (`admitsVia`).
-- **Wire isolation (`self_charter`):** `charter`, `amend`, and `stop` never cross `msg/1`; any remote proposal attempting to emit or mutate a charter refuses as `self_charter` / `bad_envelope`.
+- **`via` path verification:** External `msg/1` proposals enter a probe hinge only after clearing independent `via` mirror groups defined in `netmap/1` (`admitsViaGroups` / `admits_independent_origins`).
+- **Wire isolation (`self_charter` / `bad_envelope`):** `charter`, `amend`, and `stop` never cross `msg/1`; any remote proposal attempting to emit or mutate a charter refuses as `self_charter` / `bad_envelope`.
 
 ## §2 Two worlds and the edge
 
@@ -193,7 +193,9 @@ Refusals use codes, not message text. Use the first failing code in table order.
 | `drift` | pinned bytes do not hash to `digest`, or a replay gives different verdicts |
 | `unproved` | the `skills/prove-rule.md` cell is empty or misses a theorem, fails under the pinned Lean, uses a forbidden token, or depends on an axiom outside `research.json` `prover.axioms`, or `research.json` `critic.test`, `critic.crash` or `critic.replicates` changed without the matching cell change |
 | `unrealizable` | a charter offers an option, or a library rule closes one, against `research.json` `library` on the pinned device |
-| `self_charter` | a `charter`, `amend` or `stop` event came from anyone but the Steward |
+| `forbidden_field` | a charter grant or `netmap/1` descriptor carries a non-monotone `deny` rule, identity/OIDC field, key-expiry lock, or `pq_proof` (§1.1) |
+| `bad_envelope` | a remote `msg/1` message attempts to emit, amend, or stop a local charter or violates closed wire framing (§1.1) |
+| `self_charter` | a `charter`, `amend` or `stop` event came from anyone but the local Steward boundary |
 | `out_of_scope` | a diff touches a file outside `testbed.edit`, or adds a dependency |
 | `confound` | a diff touches the seed lines, `TIME_BUDGET`, `MAX_SEQ_LEN`, `EVAL_TOKENS` or the evaluation call |
 | `bad_key` | a key is outside its skill's space, writes an empty diff, or names a lexicon that lacks the base value |
@@ -229,7 +231,7 @@ The Recorder writes to the Steward. A note is second person, present tense, at m
 | ID | Holds when |
 |---|---|
 | R1 | the source, the shards and the holdout harness are pinned and hash to their digests |
-| R2 | the charter and every amend or stop came from the Steward |
+| R2 | the charter and every amend or stop came from the local Steward boundary and never crossed `msg/1` |
 | R3 | every diff stays inside `testbed.edit` and leaves frozen files, seed lines and evaluation untouched |
 | R4 | every prediction is falsifiable (§2) with `delta ≥ charter.delta_min` |
 | R5 | every run cites its earlier registration event: the conjecture, the charter for the base, or the `stop`, the empty `hinge` or the last probe verdict that ended the probe loop, for the holdout |
@@ -248,6 +250,7 @@ The Recorder writes to the Steward. A note is second person, present tense, at m
 | R18 | after every advance, the next probe verdict's base results are exactly the advanced arm's results |
 | R19 | every configuration the charter can reach, on the first base or after any advance, is realizable under `research.json` `library`, and every library rule cites the result that evidences it |
 | R20 | projecting the trace to a netlist (`research.json` `checker.netlist`) gives one interaction per verdict, refuted and inconclusive included, from which every margin and the night's score recompute |
+| R21 | HOTL charter grants compose strictly via the bounded distributive lattice `(∪, ∩, ∅)` with zero `deny`/OIDC fields (`forbidden_field`), external proposals clear `via` mirror groups, and `charter`/`amend`/`stop` never cross `msg/1` (`bad_envelope` / `self_charter`) |
 
 ## Citations
 

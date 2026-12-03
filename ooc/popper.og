@@ -1,11 +1,11 @@
 ::meta
 title: popper route and file index
 version: 1
-updated: 2026-11-27
+updated: 2026-12-03
 domain: popper|auto-research|falsifiability|cybernetics
 scope: all
 governs: docs/follow-research-contract.md
-checksum: sha256:1867a230653828cf7d320b18c5f4c73fccec1876c8ca1b214c9033b276ed8ac8
+checksum: sha256:5f1c6c0cfa0f7fca23b4989e14b2b5eca0734152c72ffe89ce8f9042770daa14
 ::end
 
 ::schema
@@ -44,19 +44,23 @@ Read DISCLAIMER before any node.
 ::end
 ::end
 
-::node [id=contract type=stage confidence=1.00 scope=all updated=2026-11-25]
+::node [id=contract type=stage confidence=1.00 scope=all updated=2026-12-03]
 ::dense
-steward|conjecturer|critic|recorder|verdict-bit|trace-root|closed-loop|unfalsifiable|ad-hoc|peek|unproved|unrealizable|mismatch|R1-R20
+steward|conjecturer|engine|critic|recorder|prover|checker|verdict-bit|trace-root|hotl-grants|forbidden-field|bad-envelope|R1-R21
 ::end
 ::full
-The research contract defines roles, events and flow laws.
+The research contract defines roles, events, flow laws, and §1.1 HOTL additive charter grants.
 ::end
 ::edges
 ->[:requires] docs/follow-research-contract.md
 ->[:precedes] pins
 ->[:precedes] vary
+->[:precedes] frame
 ->[:precedes] prove
 ->[:precedes] design
+->[:refuses] forbidden_field
+->[:refuses] bad_envelope
+->[:refuses] self_charter
 ::end
 ::end
 
@@ -157,9 +161,9 @@ The Critic tests the prediction on the pinned probe.
 ::end
 ::end
 
-::node [id=prove type=skill confidence=1.00 scope=prover updated=2026-11-27]
+::node [id=prove type=skill confidence=1.00 scope=prover updated=2026-12-03]
 ::dense
-lean4@611c117|core-only|units=1e-6-bpb|scan_stop|improves_corroborated|improves_tightens|simplifies_engine|clamp_in|one_in_twenty|improves_margin|nov25-verdicts
+lean4@611c117|core-only|units=1e-6-bpb|scan_stop|improves_stop|improves_corroborated|improves_empty_refuted|improves_tightens|improves_crash|simplifies_engine|clamp_in|one_in_twenty|improves_margin
 ::end
 ::full
 The Prover has the pinned Lean 4 kernel check the rule before the base runs.
@@ -220,29 +224,34 @@ A charter runs to RETURN; the trace is an example.
 ::end
 ::end
 
-::node [id=swarm type=system confidence=1.00 scope=recorder updated=2026-11-27]
+::node [id=swarm type=system confidence=1.00 scope=recorder updated=2026-12-03]
 ::dense
-lanes|stems|disjoint-slices|transfer|audit|merge|commits-min-max|depth*reach|AUC|traces/nov27-swarm.jsonl
+lanes|stems|disjoint-slices|transfer|audit|merge|commits-1e3-1e4|depth*reach|AUC|traces/nov27-swarm.jsonl
 ::end
 ::full
 Many loop nights in parallel; one handoff is one commit; the ledger is an example.
 ::end
 ::edges
+->[:requires] systems/swarm-research.md
 ->[:composes] loop
 ->[:precedes] stop
 ->[:refuses] duplicate
 ->[:refuses] farming
+->[:refuses] cross_talk
+->[:refuses] unaudited
+->[:refuses] stale_head
+->[:refuses] over_budget
 ->[:refuses] peek
 ::end
 ::end
 
-::node [id=stop type=assertion confidence=1.00 scope=all updated=2026-11-25]
+::node [id=stop type=assertion confidence=1.00 scope=all updated=2026-12-03]
 ::dense
-return|holdout-read|P2
+return|holdout-read|P2|R1-R21
 ::end
 ::assertion
 trigger: verdicts >= charter.max_tested OR Steward stop OR empty hinge
-check: one holdout comparison by the Critic if the base changed; last event kind = return with P2; R1-R17
+check: one holdout comparison by the Critic if the base changed; last event kind = return with P2; R1-R21
 on-pass: halt
 on-fail: ->[:requires] contract
 ::end

@@ -36,7 +36,7 @@ margin(verdict) = min(level(b)) - max(level(h))        # positive when every arm
 score(trace)    = min over advances of margin          # the night is as strong as its narrowest gate
 ```
 
-`margin` is Cello's signal separation and `score` is its circuit score, in `delta_min` units rather than relative promoter units. A corroborated `improves` verdict has `margin > 0` by the rule alone, which `skills/prove-rule.md` states as `improves_margin`. A refuted verdict has `margin ≤ 0`. So `score` adds no new judgement: it reports how much room the narrowest advance in the chain had, which `delta` alone does not say, because `delta` constrains the means and the margin constrains the worst pair.
+`margin` is Cello's signal separation and `score` is its circuit score, in `delta_min` units rather than relative promoter units. A corroborated `improves` verdict has `margin > 0` by the rule alone, which `skills/prove-rule.md` states as `improves_margin`. A refuted `improves` verdict either has `margin ≤ 0` or beats `min(b)` on every replicate (`margin > 0`) while falling short of the mean gain threshold (`3·delta > Σb − Σh`, as in [`traces/nov27-swarm.jsonl`](../traces/nov27-swarm.jsonl) e23 where `margin = +300` yet mean gain `833 < 1000`). So `score` adds no new judgement: it reports how much room the narrowest advance in the chain had, which `delta` alone does not say, because `delta` constrains the means and the margin constrains the worst pair.
 
 The Conjecturer may read the score, as Cello's search is guided by its predicted score. The Critic may not: its percept is fixed (`stateful`), and nothing is kept or discarded because the score is high (`self_verdict`).
 
@@ -120,11 +120,14 @@ for (const event of events.slice(1)) {
   if (next) assert.deepEqual(next.body.b, advanced.h, "mismatch");
 }
 
-// R19: the rule's sign agrees with the margin, and the score is the narrowest advance.
+// R19: corroborated improves has margin > 0; refuted improves either has margin <= 0 or mean gain < delta.
+const sum = xs => xs.reduce((a, b) => a + b, 0);
 const advances = netlist.interactions.filter(i => i.verdict === "corroborated" && !i.holdout);
 for (const i of netlist.interactions) {
-  if (i.verdict === "corroborated") assert(i.margin > 0, "corroborated with no margin");
-  if (i.verdict === "refuted") assert(i.margin <= 0, "refuted with a margin");
+  if (i.verdict === "corroborated" && i.kind === "improves") assert(i.margin > 0, "corroborated with no margin");
+  if (i.verdict === "refuted" && i.kind === "improves") {
+    assert(i.margin <= 0 || sum(i.participation.base) - sum(i.participation.arm) < 3 * i.delta, "refuted improves despite passing rule");
+  }
 }
 const score = Math.min(...advances.map(i => i.margin));
 const holdout = netlist.interactions.find(i => i.holdout);
